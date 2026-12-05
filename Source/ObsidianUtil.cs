@@ -36,7 +36,6 @@ namespace Obsidian_Startup
 		}
 		public static void SaveVaults(ObsidianConfig vaults) => File.WriteAllText(configPath, JsonSerializer.Serialize(vaults));
 		public static void Launch() => Process.Start(new ProcessStartInfo() { UseShellExecute = true, FileName = execPath });
-		public static void OpenVault(string name) => Process.Start(new ProcessStartInfo() { UseShellExecute = true, FileName = "obsidian://open-vault?vault=" + Uri.EscapeDataString(Path.GetFileName(name)) });
 	}
 	public class ObsidianConfig
 	{

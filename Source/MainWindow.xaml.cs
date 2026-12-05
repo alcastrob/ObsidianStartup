@@ -19,7 +19,7 @@ namespace Obsidian_Startup
 				var args = Environment.GetCommandLineArgs();
 				if (args != null && args.Length > 1 && config.vaults.TryGetValue(args[1].Substring(2), out ObsidianVault? jump))
 				{
-					ObsidianUtil.OpenVault(jump.path);
+					ObsidianUtil.OpenVaultFolder(jump.path, config);
 					Close();
 					return;
 				}
